@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   lint:
-    name: Lint (PHP ${{ matrix.php }})
+    name: Lint & Test (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -28,6 +28,9 @@ jobs:
       - name: PHP syntax
         run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
+      - name: Unit tests
+        run: php tests/run.php
+
       - name: PHPCS (WordPress security sniffs, PHP compatibility)
         if: matrix.php == '8.3'
         run: |
@@ -35,10 +38,16 @@ jobs:
           composer lint
 
   package:
-    name: Version check and package build
+    name: Version check, script lint, and package build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: ShellCheck scripts
+        run: shellcheck bin/build.sh bin/version.sh
+
+      - name: JavaScript syntax
+        run: node --check assets/admin.js
 
       - name: Version consistency
         run: bin/version.sh check
