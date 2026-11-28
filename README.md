@@ -23,6 +23,7 @@ Requires WordPress 5.8+ and PHP 7.4+.
 | `lean-broken-link-checker.php` | Plugin bootstrap: header, constants, cron, activation and upgrade |
 | `includes/` | Scanner, database, Wayback Machine, admin screens, WP-CLI commands |
 | `assets/` | Admin JavaScript and CSS |
+| `tests/` | Unit tests for the scanner, Wayback replacement, database, and settings |
 | `uninstall.php` | Removes tables, options, user meta and the cron event |
 | `VERSION` | The plugin version (source of truth) |
 | `CHANGELOG.md` | Changes per version; becomes the release notes |
@@ -37,6 +38,7 @@ Only the plugin bootstrap, `uninstall.php`, `readme.txt`, `LICENSE`, `includes/`
 ```bash
 composer install       # PHPCS with the WordPress Coding Standards and PHPCompatibility
 composer lint          # security sniffs and PHP 7.4+ compatibility (phpcs.xml.dist)
+composer test          # unit tests (PHP 7.4+)
 bin/version.sh check   # plugin header, constant, readme.txt and CHANGELOG.md match VERSION
 bin/build.sh           # dist/lean-broken-link-checker-<version>.zip and .sha256
 ```

@@ -89,6 +89,9 @@ jQuery(document).ready(function($) {
                 alert('Failed to replace link: ' + response.data);
                 $btn.prop('disabled', false).text('Fix with Archive');
             }
+        }).fail(function() {
+            alert('Network error occurred while replacing link.');
+            $btn.prop('disabled', false).text('Fix with Archive');
         });
     });
 
@@ -107,7 +110,15 @@ jQuery(document).ready(function($) {
             post_id: postId,
             url: url
         }, function(response) {
-            $row.fadeOut(300, function() { $(this).remove(); });
+            if (response.success) {
+                $row.fadeOut(300, function() { $(this).remove(); });
+            } else {
+                alert('Failed to dismiss link: ' + (response.data || 'Unknown error.'));
+                $btn.prop('disabled', false);
+            }
+        }).fail(function() {
+            alert('Network error occurred while dismissing link.');
+            $btn.prop('disabled', false);
         });
     });
 
@@ -131,7 +142,15 @@ jQuery(document).ready(function($) {
             action: 'lean_blc_clear_log',
             nonce: leanBlcData.nonce
         }, function(response) {
-            location.reload();
+            if (response.success) {
+                location.reload();
+            } else {
+                alert('Failed to clear activity log: ' + (response.data || 'Unknown error.'));
+                $btn.prop('disabled', false).text('Clear Log');
+            }
+        }).fail(function() {
+            alert('Network error occurred while clearing activity log.');
+            $btn.prop('disabled', false).text('Clear Log');
         });
     });
 });

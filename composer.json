@@ -10,6 +10,7 @@
         }
     },
     "scripts": {
-        "lint": "phpcs"
+        "lint": "phpcs",
+        "test": "php tests/run.php"
     }
 }

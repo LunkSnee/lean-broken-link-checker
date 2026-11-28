@@ -2,6 +2,13 @@
 
 All notable changes to this plugin. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-11-28
+### Fixed
+- Admin AJAX actions (`Fix with Archive`, `Dismiss`, `Clear Log`) now handle network errors and server failure responses properly instead of leaving buttons disabled or removing rows on error.
+
+### Added
+- Automated unit test suite covering the scanner, Wayback replacement, database operations, and settings sanitization on PHP 7.4 and 8.3, plus ShellCheck and JS syntax checks in CI.
+
 ## [1.3.1] - 2026-11-21
 ### Fixed
 - HTTP `429 Too Many Requests` responses are no longer recorded as broken links. They are logged as `rate_limited` in the Activity Log (with a dedicated filter), keep any broken-link record they already had, and keep their check timestamp so they are retried first.
